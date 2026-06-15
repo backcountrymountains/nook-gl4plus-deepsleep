@@ -173,6 +173,35 @@ The time between the drain log and `i_am_paging` should be under 400ms.
 
 ---
 
+## Measured battery drain
+
+The test below was run on 2026-06-03 with the device fully unplugged. A custom
+KOReader plugin turned one page per minute and logged battery capacity and
+voltage from the fuel gauge after each turn. The device woke from AllWinner
+deep sleep via RTC alarm (`/sys/class/rtc/rtc0/wakealarm`) for each page turn,
+then returned to deep sleep within ~1 second.
+
+![Battery drain chart](analysis/bdt_2026-06-03.png)
+
+| Metric | Value |
+|--------|-------|
+| Duration (unplugged) | 11.1 hours |
+| Page turns completed | 640 |
+| Battery drain | 100% → 89% (−11%) |
+| Drain rate | ~1% / hour |
+| Voltage drop | 4381 mV → 4240 mV (−141 mV) |
+| Average discharge current | ~163 mA |
+
+The two pink bands on the left are brief USB reconnections during the test
+(~19 min and ~6 min) where the plugin automatically paused. The main
+10-hour unplugged segment ran uninterrupted.
+
+At ~1% per hour, a fully charged device lasts approximately **4 days of
+active reading** (assuming ~25 pages/hour × 8 hours/day). Deep sleep between
+pages means the device is essentially off at the hardware level between turns.
+
+---
+
 ## Troubleshooting
 
 **Two presses still required:**
@@ -278,6 +307,9 @@ settings/
   event_map.lua                     → install to /sdcard/koreader/settings/
 keylayout/
   Generic.kl.vendor-section         → reference showing the required kl change
+analysis/
+  bdt_2026-06-03.png                → battery drain chart (2026-06-03 test run)
+  plot_bdt.py                       → script to regenerate the chart from log data
 install_generic_kl.sh               → script to patch/restore Generic.kl via ADB
 README.md                           → this file
 ```

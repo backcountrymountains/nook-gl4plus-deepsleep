@@ -196,9 +196,10 @@ The two pink bands on the left are brief USB reconnections during the test
 (~19 min and ~6 min) where the plugin automatically paused. The main
 10-hour unplugged segment ran uninterrupted.
 
-At ~1% per hour, a fully charged device lasts approximately **4 days of
-active reading** (assuming ~25 pages/hour × 8 hours/day). Deep sleep between
-pages means the device is essentially off at the hardware level between turns.
+At ~1%/hour, a full charge provides approximately **100 hours of reading**
+at 1 page/minute. The backlight was off during this test; enabling it will
+increase drain. Deep sleep between pages means the device is essentially off
+at the hardware level between turns.
 
 ---
 

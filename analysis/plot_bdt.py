@@ -2,8 +2,9 @@
 """
 Plot battery drain test results from bdt_external.log.
 
-Generates analysis/bdt_YYYY-MM-DD.png showing capacity % and voltage over
-time for the main unplugged run, with USB-connected pauses shaded.
+Generates analysis/battery_drain_test_YYYY-MM-DD.png showing capacity %
+and voltage over time for the main unplugged run, with USB-connected
+pauses shaded.
 """
 
 import re
@@ -22,7 +23,7 @@ except ImportError:
     sys.exit(1)
 
 LOG_FILE = Path(__file__).parent.parent / "bdt_external.log"
-OUTPUT_FILE = Path(__file__).parent / "bdt_2026-06-03.png"
+OUTPUT_FILE = Path(__file__).parent / "battery_drain_test_2026-06-03.png"
 
 
 def parse_time(hms: str, base_date: str = "2026-06-03") -> float:

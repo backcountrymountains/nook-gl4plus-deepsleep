@@ -181,7 +181,7 @@ voltage from the fuel gauge after each turn. The device woke from AllWinner
 deep sleep via RTC alarm (`/sys/class/rtc/rtc0/wakealarm`) for each page turn,
 then returned to deep sleep within ~1 second.
 
-![Battery drain chart](analysis/bdt_2026-06-03.png)
+![Battery drain chart](analysis/battery_drain_test_2026-06-03.png)
 
 | Metric | Value |
 |--------|-------|
@@ -308,7 +308,7 @@ settings/
 keylayout/
   Generic.kl.vendor-section         → reference showing the required kl change
 analysis/
-  bdt_2026-06-03.png                → battery drain chart (2026-06-03 test run)
+  battery_drain_test_2026-06-03.png → battery drain chart (2026-06-03 test run)
   plot_bdt.py                       → script to regenerate the chart from log data
 install_generic_kl.sh               → script to patch/restore Generic.kl via ADB
 README.md                           → this file

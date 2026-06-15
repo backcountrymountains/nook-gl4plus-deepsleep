@@ -81,48 +81,37 @@ This is required for the patch to write `power_enhance_enable` to
 
 On the device: **Settings → Apps → KOReader → Modify system settings → Allow**
 
-### Step 2 — Back up and modify `Generic.kl`
+### Step 2 — Patch `Generic.kl`
 
 The factory button mapping uses F9–F12, which are not Android wake keys.
 We remap the top pair to `BACK` and the bottom pair to `MENU` — both are
 hardcoded wake keys in Android's `PhoneWindowManager`.
 
-Connect via ADB and run:
+**This step requires root.** The `/system` partition is read-only by default;
+the script remounts it read-write briefly, writes the file, then remounts
+read-only again.
+
+Use the included script:
 
 ```bash
-# Pull a copy for backup
-adb pull /system/usr/keylayout/Generic.kl Generic.kl.backup
+# Apply the patch (creates a backup on the device first)
+./install_generic_kl.sh
 
-# Remount system partition read-write (requires root)
-adb shell "su -c 'mount -o remount,rw /system'"
-
-# Make a backup on the device
-adb shell "su -c 'cp /system/usr/keylayout/Generic.kl /system/usr/keylayout/Generic.bak'"
+# To restore the original at any time:
+./install_generic_kl.sh --restore
 ```
 
-Now open `Generic.kl.backup` in a text editor. Find the section near the
-bottom that begins with `# E70P74 define` and replace it with:
+The backup is stored on the device at
+`/system/usr/keylayout/Generic.kl.nook-deepsleep-backup`.
 
-```
-# E70P74 define
-key 102   HOME
-key 191   BACK
-key 192   BACK
-key 193   MENU
-key 194   MENU
-```
+If you prefer to patch manually, see `keylayout/Generic.kl.vendor-section`
+for the exact section to change.
 
-See `keylayout/Generic.kl.vendor-section` in this repo for the full before/after.
-
-Push the modified file back:
+Reboot the device for the key layout change to take effect:
 
 ```bash
-adb push Generic.kl /system/usr/keylayout/Generic.kl
-adb shell "su -c 'chmod 644 /system/usr/keylayout/Generic.kl'"
-adb shell "su -c 'mount -o remount,ro /system'"
+adb reboot
 ```
-
-Reboot the device for the key layout change to take effect.
 
 ### Step 3 — Install the event map
 
@@ -289,6 +278,7 @@ settings/
   event_map.lua                     → install to /sdcard/koreader/settings/
 keylayout/
   Generic.kl.vendor-section         → reference showing the required kl change
+install_generic_kl.sh               → script to patch/restore Generic.kl via ADB
 README.md                           → this file
 ```
 
